@@ -3,7 +3,7 @@ import { Page, expect, test } from '@playwright/test';
 import { expectNoAxeViolations } from './axe';
 
 // Acceptance criteria of docs/screens/public/06-services.md, 07-about.md and 09-privacy.md,
-// against the dev sample content (four active services, 304 Polish only; availability LIMITED from 2026-12-01).
+// against the dev sample content (four active services, 304 Polish only; availability LIMITED from 2099-12-01).
 
 async function open(page: Page, url: string): Promise<void> {
   await page.goto(url);
@@ -55,11 +55,11 @@ test.describe('services', () => {
   test('availability shows the localised month', async ({ page }) => {
     await open(page, '/uslugi');
     await expect(page.getByTestId('availability')).toHaveText(
-      /Ograniczona dostępność\s*· od grudnia 2026/,
+      /Ograniczona dostępność\s*· od grudnia 2099/,
     );
     await open(page, '/en/services');
     await expect(page.getByTestId('availability')).toHaveText(
-      /Limited availability\s*· from December 2026/,
+      /Limited availability\s*· from December 2099/,
     );
   });
 

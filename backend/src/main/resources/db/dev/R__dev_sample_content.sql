@@ -16,7 +16,7 @@ delete from site_settings_translation where settings_id = 1;
 update site_settings
 set full_name = 'Michał Pospieszyński',
     availability = 'LIMITED',
-    available_from = date '2026-12-01',
+    available_from = date '2099-12-01', -- far ahead: the site shows only a future month
     show_availability = true,
     social_links = '{"github": "https://github.com/", "linkedin": "https://www.linkedin.com/", "email": "pospieszynski.michal@gmail.com"}'::jsonb
 where id = 1;

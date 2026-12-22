@@ -31,7 +31,7 @@ class PublicProfileTests {
                 .andExpect(jsonPath("$.fullName").value("Michał Pospieszyński"))
                 .andExpect(jsonPath("$.headline").value("Calm systems for processes that matter"))
                 .andExpect(jsonPath("$.availability.status").value("LIMITED"))
-                .andExpect(jsonPath("$.availability.from").value("2026-12-01"))
+                .andExpect(jsonPath("$.availability.from").value("2099-12-01"))
                 .andExpect(jsonPath("$.availability.visible").value(true))
                 .andExpect(jsonPath("$.socialLinks.email").value("pospieszynski.michal@gmail.com"))
                 .andExpect(jsonPath("$.siteProject.slug").value("how-this-site-is-built"))
