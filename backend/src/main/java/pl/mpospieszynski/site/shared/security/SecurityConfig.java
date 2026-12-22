@@ -1,5 +1,6 @@
 package pl.mpospieszynski.site.shared.security;
 
+import jakarta.servlet.DispatcherType;
 import java.util.List;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -48,6 +49,9 @@ class SecurityConfig {
                         .addHeaderWriter(new StaticHeadersWriter("Permissions-Policy", PERMISSIONS_POLICY)))
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
+                        // Only the container's own re-dispatch after an unhandled exception: without it denyAll()
+                        // turns every 500 into an empty 403. A direct request to /error stays denied.
+                        .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/public/**", "/media/**", "/sitemap.xml", "/robots.txt").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/public/contact").permitAll()
                         .requestMatchers("/api/actuator/health/**").permitAll()

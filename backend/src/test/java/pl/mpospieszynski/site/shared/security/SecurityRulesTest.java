@@ -7,6 +7,8 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import jakarta.servlet.DispatcherType;
+import jakarta.servlet.RequestDispatcher;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
@@ -62,6 +64,17 @@ class SecurityRulesTest {
     void everythingElseIsDenied() throws Exception {
         mvc.perform(get("/api/v1/internal")).andExpect(status().isUnauthorized());
         mvc.perform(get("/api/v1/internal").with(admin())).andExpect(status().isForbidden());
+    }
+
+    /** The container re-dispatches an unhandled exception to /error; a denied dispatch would replace the 500 with an empty 403. */
+    @Test
+    void anUnhandledErrorKeepsItsStatus() throws Exception {
+        mvc.perform(get("/error").with(admin()).with(request -> {
+            request.setDispatcherType(DispatcherType.ERROR);
+            request.setAttribute(RequestDispatcher.ERROR_STATUS_CODE, 500);
+            return request;
+        })).andExpect(status().isInternalServerError());
+        mvc.perform(get("/error").with(admin())).andExpect(status().isForbidden());
     }
 
     @Test
