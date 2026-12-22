@@ -42,6 +42,8 @@ springdoc:
   paths-to-match: /api/**
 
 site:
+  # Public origin of the website: sitemap and robots.txt URLs, links in mail. Production requires SITE_BASE_URL.
+  base-url: ${SITE_BASE_URL:http://localhost:4200}
   supabase:
     # Local default (Supabase CLI) for dev and tests; production sets SUPABASE_URL (required there, see application-prod.yml).
     url: ${SUPABASE_URL:http://localhost:54321}
@@ -61,7 +63,7 @@ site:
   contact:
     owner-to: ${MAIL_OWNER_TO:owner@localhost}
     from: ${MAIL_FROM:no-reply@localhost}
-    admin-base-url: ${SITE_BASE_URL:http://localhost:4200}
+    admin-base-url: ${site.base-url}
     retention: P12M
     per-hour: 5
   turnstile:

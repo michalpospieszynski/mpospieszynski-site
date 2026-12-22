@@ -49,4 +49,6 @@ dependencies {
 
 tasks.withType<Test> {
     useJUnitPlatform()
+    // SitePageTest compares the sitemap's paths with the frontend route table.
+    inputs.file("../frontend/src/app/core/i18n/route-table.ts").withPathSensitivity(PathSensitivity.RELATIVE)
 }

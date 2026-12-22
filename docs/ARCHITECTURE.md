@@ -457,7 +457,10 @@ The switcher sits in the header and links to the **equivalent page** in the othe
 - `<html lang="pl">` or `lang="en"`, set during SSR.
 - `<link rel="alternate" hreflang="pl" …>`, `hreflang="en"` (only when the English page exists) and `hreflang="x-default"` pointing to Polish.
 - `og:locale` `pl_PL` and `og:locale:alternate` `en_GB` (or `en_US`, as you prefer).
-- `sitemap.xml` lists both versions with `xhtml:link` alternates.
+- `sitemap.xml` lists both versions with `xhtml:link` alternates (including `x-default`): the static pages and every published project. A project without an English translation has only its Polish URL. Drafts, filtered lists and the admin are left out.
+- `robots.txt` disallows `/admin` and names the sitemap. Both files use `SITE_BASE_URL`.
+- The static paths are repeated in the backend (`seo/domain/SitePage`); a backend test compares them with the frontend route table, so a new or renamed page must be added in both.
+- While the API answers 404 for `robots.txt`, Cloudflare's Free plan serves its own Content Signals text there instead. If its managed `robots.txt` (Bot Preference Sync) is switched on, Cloudflare puts its rules before ours.
 
 ### Polish-specific details
 
@@ -691,7 +694,7 @@ Versioned under `/api/v1`. Public endpoints take `?lang=pl|en` (default `pl`). E
 | GET | `/api/v1/public/services?lang=` | Active offerings + FAQ |
 | POST | `/api/v1/public/contact` | Message incl. `locale`, Turnstile token, honeypot |
 | GET | `/media/{key}` | File from Storage, cached at Cloudflare |
-| GET | `/sitemap.xml`, `/robots.txt` | SEO |
+| GET | `/sitemap.xml`, `/robots.txt` | SEO files for crawlers (not in the OpenAPI spec) |
 
 Public GETs return `ETag` and `Cache-Control: public, max-age=60, stale-while-revalidate=600`.
 

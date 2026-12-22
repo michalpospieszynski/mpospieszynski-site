@@ -15,6 +15,7 @@ springdoc:
     enabled: false # the spec is generated in development and CI only
 
 site:
+  base-url: ${SITE_BASE_URL} # no default: the sitemap must never list localhost
   supabase:
     url: ${SUPABASE_URL} # no default: production must not start without it
   privacy:
@@ -24,6 +25,5 @@ site:
   contact:
     owner-to: ${MAIL_OWNER_TO}
     from: ${MAIL_FROM}
-    admin-base-url: ${SITE_BASE_URL}
   turnstile:
     secret-key: ${TURNSTILE_SECRET_KEY} # no test-key fallback in production
